@@ -981,7 +981,7 @@
 
     /* On phones the filter bar scrolls away instead of covering a third of the screen */
     @media (max-width: 640px) { .controls { position: relative; } }
-    /* ===== WHAT'S NEW feed ===== */
+    /* ===== LATEST NEWS feed ===== */
     .f-checked { font-size: 0.85rem; color: var(--muted); margin: -8px 0 16px; }
     .f-checked time { color: #ffd27a; font-weight: 600; }
     /* A sideways strip of cards, newest on the left; scroll, swipe or use the arrows */
@@ -1840,7 +1840,7 @@
     <div class="wrap hero-inner">
       <div>
         <div class="badges">
-          <span>📅 Updated December 2026</span>
+          <span>📅 Updated <span id="updated-date">16 December 2026</span></span>
           <span>🗣️ No jargon</span>
           <span>🖱️ Fully interactive</span>
           <span class="live" id="live-badge">Live countdowns</span>
@@ -1856,7 +1856,7 @@
         </p>
         <div class="adds-box">
           <p class="adds-title">What this guide adds</p>
-          <p>Most AI law trackers list the rules. This guide also explains them for four audiences, scores how strict each law is against what the public wants, and uses political science, international relations and social psychology to explain where AI policy is heading. It is updated every week.</p>
+          <p>Most AI law trackers list the rules. This guide also explains them for four audiences, scores how strict each law is against what the public wants, and uses political science, international relations and social psychology to explain where AI policy is heading. It is updated every day.</p>
         </div>
         <div class="ctas">
           <a class="cta primary" href="#glance">Start exploring →</a>
@@ -1888,7 +1888,7 @@
     <div class="wrap">
       <nav class="jump" aria-label="Jump to a section">
         <a href="#compare">Side-by-side</a>
-        <a href="#updates">What's new</a>
+        <a href="#updates">Latest News</a>
         <a href="#laws">The laws</a>
         <a href="#thermo">Thermometer</a>
         <a href="#outlook">Sentiment and scenarios</a>
@@ -1948,13 +1948,13 @@
     </section>
 
     <!-- ===== SIDE-BY-SIDE COMPARISON ===== -->
-    <!-- ===== WHAT'S NEW (latest developments; updated by a weekly check) ===== -->
+    <!-- ===== LATEST NEWS (latest developments; updated by a daily check) ===== -->
     <section id="updates">
-      <h2>What's new</h2>
-      <p class="section-intro">The latest developments on the three laws and the debate around them, newest first. This tracker is checked every week for new developments.</p>
+      <h2>Latest News</h2>
+      <p class="section-intro">The latest developments on the three laws and the debate around them, newest first. This tracker is checked every day for new developments.</p>
       <p class="f-checked">🔄 Last checked: <time id="last-checked" datetime="2026-12-16">16 December 2026</time></p>
       <ol class="feed" id="feed" tabindex="0" aria-label="Latest updates, newest first. Scroll sideways for older ones.">
-        <!-- FEED:START (newest first; the weekly update adds new items directly below this line) -->
+        <!-- FEED:START (newest first; the daily update adds new items directly below this line) -->
         <li class="us" data-date="2026-12-16"><span class="f-date">16 Dec 2026</span><span class="f-who">US states</span><p>Kentucky, Rhode Island, New Mexico and New Hampshire sue Anthropic, Google, Meta, OpenAI, SpaceX and four Chinese AI companies in federal court in Rhode Island. They ask the court to call building &quot;high-risk AI&quot; an abnormally dangerous activity and to stop the training and release of such models until independent monitors confirm they are safe. The states seek no money, only court orders.<sup class="cites"><a class="cite" href="https://fortune.com/2026/12/16/states-sue-american-chinese-ai-companies-seeking-immediate-pause-on-development-of-high-risk-models/" target="_blank" rel="noopener" title="Fortune: States sue major U.S. and Chinese AI companies, seeking to pause development of high-risk models (Dec 2026)">72</a></sup></p></li>
         <li class="us" data-date="2026-12-15"><span class="f-date">15 Dec 2026</span><span class="f-who">US federal</span><p>At the G20 summit in Florida, President Trump says the United States "totally rejects" any global regime to restrict or overregulate AI. He says he will discuss possible safeguards with China&#39;s President Xi. European leaders call for international safeguards, and Finland&#39;s president points to the EU AI Act as Europe&#39;s existing framework.<sup class="cites"><a class="cite" href="https://wtbx.com/2026/12/15/trump-tells-world-leaders-us-rejects-over-regulation-of-ai/" target="_blank" rel="noopener" title="Reuters (via 93.9 WTBX): Trump, Xi and Europeans differ over global AI rules (Dec 2026)">70</a></sup></p></li>
         <li class="ca" data-law="ca" data-date="2026-12-11"><span class="f-date">11 Dec 2026</span><span class="f-who">California</span><p>Governor Newsom signs Executive Order N-16-26. It tells state agencies to get ready to carry out new AI safety bills if they pass, and asks the Office of Emergency Services to draft guidance on how large frontier developers could contain a dangerous model. The order binds state agencies and adds no new duties for AI companies.<sup class="cites"><a class="cite" href="https://www.gov.ca.gov/wp-content/uploads/2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf" target="_blank" rel="noopener" title="Office of Governor Gavin Newsom: Executive Order N-16-26 on AI safety implementation (Dec 2026)">68</a></sup></p></li>
@@ -2141,6 +2141,7 @@
           <div class="fine ca" data-law="ca"><div class="who">California: per violation<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a></sup><small>fixed maximum</small></div><div class="track"><div class="fill"></div></div><div class="amt" id="f-ca">$1M</div></div>
         </div>
         <p class="note" id="fine-note"></p>
+        <p class="note">This calculator gives rough maximums for general information only. It is not legal advice.</p>
         <p class="note">Maximum amounts only. Actual fines are decided case by case, taking into account factors such as the seriousness and duration of the breach.<sup class="cites"><a class="cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_99" target="_blank" rel="noopener" title="EU AI Act, Article 99: Penalties (EUR-Lex)">1</a></sup> The US amounts are in dollars and the EU amounts in euros; the bars treat them as roughly equal for comparison.</p>
       </div>
     </section>
@@ -3012,7 +3013,7 @@
 
     <!-- ===== SECTION ORDER =====
          The sections run on the page in this order:
-         At a glance, Side-by-side, What's new (tracker), The laws in detail, Thermometer,
+         At a glance, Side-by-side, Latest News (tracker), The laws in detail, Thermometer,
          Sentiment and scenarios, Possible impacts, Theory, Businesses, Maximum fines,
          Does it apply?, Caveats, Myths, Key dates.
          To change it, edit the list of section ids in the script below.
@@ -3168,7 +3169,7 @@
       });
     });
 
-    // WHAT'S NEW: a sideways strip of cards (newest on the left), with arrow buttons
+    // LATEST NEWS: a sideways strip of cards (newest on the left), with arrow buttons
     (function () {
       var feed = document.getElementById('feed'), nav = document.getElementById('feed-nav');
       if (!feed || !nav) return;
@@ -3466,8 +3467,8 @@
       var today = new Date(); today.setHours(0, 0, 0, 0);
       var days = Math.round((new Date(cd.dataset.date + 'T00:00:00') - today) / 86400000);
       cd.querySelector('.days').innerHTML = days > 0
-        ? days.toLocaleString() + ' <small>days to go</small>'
-        : Math.abs(days).toLocaleString() + ' <small>days in force</small>';
+        ? days.toLocaleString() + ' <small>' + (days === 1 ? 'day' : 'days') + ' to go</small>'
+        : Math.abs(days).toLocaleString() + ' <small>' + (Math.abs(days) === 1 ? 'day' : 'days') + ' in force</small>';
     });
 
     // 11. FINE CALCULATOR
@@ -3777,7 +3778,7 @@
           report: [8, 'Safety incidents must be reported within 72 hours, much faster than California\'s 15 days.<sup class="cites"><a class="cite" href="https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely" target="_blank" rel="noopener" title="Morrison Foerster: New York amends the RAISE Act to align more closely with California law (Apr 2026)">2</a><a class="cite" href="https://www.nortonrosefulbright.com/en/knowledge/publications/5b5742f4/the-new-york-responsible-ai-safety-and-education-raise-act-what-you-need-to-know" target="_blank" rel="noopener" title="Norton Rose Fulbright: The New York RAISE Act, what you need to know">31</a></sup>'],
           fines: [5, 'Up to $1M for a first violation and up to $3M for later ones.<sup class="cites"><a class="cite" href="https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely" target="_blank" rel="noopener" title="Morrison Foerster: New York amends the RAISE Act to align more closely with California law (Apr 2026)">2</a><a class="cite" href="https://fpf.org/blog/the-raise-act-vs-sb-53-a-tale-of-two-frontier-ai-laws/" target="_blank" rel="noopener" title="Future of Privacy Forum: The RAISE Act vs. SB 53, a tale of two frontier AI laws">15</a></sup>'],
           enforce: [6, 'The Attorney General, plus a new AI oversight office in the Department of Financial Services funded by fees from covered developers.<sup class="cites"><a class="cite" href="https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely" target="_blank" rel="noopener" title="Morrison Foerster: New York amends the RAISE Act to align more closely with California law (Apr 2026)">2</a><a class="cite" href="https://www.fisherphillips.com/en/news-insights/new-york-governor-signs-sweeping-ai-safety-law.html" target="_blank" rel="noopener" title="Fisher Phillips: New York governor signs sweeping AI safety law">14</a></sup>']
-        }, today: 'off' },
+        }, today: (new Date() >= new Date('2027-01-01T00:00:00')) ? null : 'off' },
         eu: { name: 'EU AI Act', full: {
           reach: [9, 'Providers, deployers, importers and distributors of many kinds of AI, including non-EU companies whose AI is used in the EU.<sup class="cites"><a class="cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_2" target="_blank" rel="noopener" title="EU AI Act, Article 2: Scope (EUR-Lex)">7</a></sup>'],
           duties: [9, 'Some uses are banned outright; high-risk AI needs risk management, human oversight and a conformity assessment before sale; general-purpose AI models have their own duties.<sup class="cites"><a class="cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_5" target="_blank" rel="noopener" title="EU AI Act, Article 5: Prohibited AI practices (EUR-Lex)">19</a><a class="cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_26" target="_blank" rel="noopener" title="EU AI Act, Article 26: Obligations of deployers of high-risk AI systems (EUR-Lex)">24</a><a class="cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_53" target="_blank" rel="noopener" title="EU AI Act, Article 53: Obligations of providers of general-purpose AI models (EUR-Lex)">23</a></sup>'],
@@ -4064,6 +4065,29 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
       onScroll();
+    })();
+  </script>
+
+<script>
+    // DATE CHECKS: show the exact "last checked" date at the top, and switch
+    // wording from "takes effect" to "in force" once a law's start date passes.
+    (function () {
+      var now = new Date();
+      var today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      var checked = document.getElementById('last-checked'), upd = document.getElementById('updated-date');
+      if (checked && upd) upd.textContent = checked.textContent;
+      document.querySelectorAll('.cd').forEach(function (cd) {
+        var w = cd.querySelector('.what');
+        if (cd.dataset.date <= today && w) w.textContent = w.textContent.replace(' takes effect', ' in force');
+      });
+      var tBtn = document.querySelector('[data-tmode="today"]');
+      if (tBtn) tBtn.textContent = 'Today (' + now.toLocaleString('en-GB', { month: 'long', year: 'numeric' }) + ')';
+      var fcNy = document.getElementById('fc-ny');
+      if (fcNy && today >= '2027-01-01') fcNy.textContent = 'In force since 1 Jan 2027';
+      document.querySelectorAll('#feed li').forEach(function (li) {
+        var tag = li.querySelector('.f-tag.soon');
+        if (tag && li.dataset.date && li.dataset.date <= today) tag.remove();
+      });
     })();
   </script>
 
