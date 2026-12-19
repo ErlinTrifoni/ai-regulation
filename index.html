@@ -351,6 +351,9 @@
     .calc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; }
     .calc-row { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-bottom: 18px; }
     .calc label.big { font-weight: 600; }
+    .calc .size-pick select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; margin-left: 6px; max-width: 100%; }
+    .calc .size-pick { max-width: 100%; }
+    @media (max-width: 640px) { .calc .size-pick { width: 100%; } .calc .size-pick select { display: block; width: 100%; margin: 6px 0 0; } }
     .turnover { font-family: Georgia, serif; font-size: 1.8rem; color: var(--eu); min-width: 160px; }
     input[type="range"] { width: 100%; accent-color: var(--eu); height: 6px; }
     .presets { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -2126,13 +2129,14 @@
         <div class="calc-row">
           <label class="big" for="turnover">Global annual turnover</label>
           <span class="turnover" id="turnover-out">€1 billion</span>
-          <label><input type="checkbox" id="sme"> Small or medium-sized company (SME) or start-up</label>
+          <label class="size-pick">Company size <select id="size"><option value="large">Large company</option><option value="smc">Small mid-cap (under 750 staff, up to €150M turnover)</option><option value="sme">Small or medium-sized company (SME) or start-up</option></select></label>
         </div>
         <input type="range" id="turnover" min="0" max="100" step="any" value="52.64" aria-label="Global annual turnover">
         <div class="calc-row" style="margin-top:12px">
           <div class="presets">
             <button class="chip" data-t="5e6">Start-up (€5M)</button>
             <button class="chip" data-t="5e7">SME (€50M)</button>
+            <button class="chip" data-t="1e8">Small mid-cap (€100M)</button>
             <button class="chip" data-t="1e9">Large firm (€1B)</button>
             <button class="chip" data-t="2e11">Big Tech (€200B)</button>
           </div>
@@ -2145,6 +2149,7 @@
           <div class="fine ca" data-law="ca"><div class="who">California: per violation<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a></sup><small>fixed maximum</small></div><div class="track"><div class="fill"></div></div><div class="amt" id="f-ca">$1M</div></div>
         </div>
         <p class="note" id="fine-note"></p>
+        <p class="note">EU fines are normally the higher of the two amounts. SMEs and start-ups get the lower one for every fine.<sup class="cites"><a class="cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_99" target="_blank" rel="noopener" title="EU AI Act, Article 99: Penalties (EUR-Lex)">1</a></sup> Since July 2026, small mid-cap companies (fewer than 750 staff and turnover up to €150M) also get the lower one, except for banned AI practices.<sup class="cites"><a class="cite" href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener" title="EUR-Lex: Regulation (EU) 2026/1744 (Digital Omnibus on AI)">79</a><a class="cite" href="https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes" target="_blank" rel="noopener" title="Orrick: EU AI Act update: Digital Omnibus finalizes 8 compliance changes (Jul 2026)">80</a></sup></p>
         <p class="note">This calculator gives rough maximums for general information only. It is not legal advice.</p>
         <p class="note">Maximum amounts only. Actual fines are decided case by case, taking into account factors such as the seriousness and duration of the breach.<sup class="cites"><a class="cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_99" target="_blank" rel="noopener" title="EU AI Act, Article 99: Penalties (EUR-Lex)">1</a></sup> The US amounts are in dollars and the EU amounts in euros; the bars treat them as roughly equal for comparison.</p>
       </div>
@@ -2185,7 +2190,7 @@
               <li>Focuses on transparency rather than pre-approval. It does not require licenses or safety testing before release.<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a><a class="cite" href="https://fpf.org/blog/californias-sb-53-the-first-frontier-ai-law-explained/" target="_blank" rel="noopener" title="Future of Privacy Forum: California&#39;s SB 53, the first frontier AI law, explained">12</a></sup></li>
               <li>Defines "catastrophic risk" by severity: more than 50 deaths or serious injuries, or more than $1 billion in damage.<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a></sup></li>
               <li>Sets up "CalCompute", a public computing consortium to support safe AI research.<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a></sup></li>
-              <li>Lets the state update key definitions over time as the technology changes.<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a></sup></li>
+              <li>Requires the Department of Technology to recommend updates to the key definitions to the Legislature every year, starting 1 January 2027. Only the Legislature can change them.<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a><a class="cite" href="https://www.cdt.ca.gov/technology-innovation/transparency-in-frontier-ai-act/" target="_blank" rel="noopener" title="California Department of Technology: Transparency in Frontier AI Act">78</a></sup></li>
             </ul>
           </div>
           <div class="aud" data-aud="consumer">
@@ -2194,7 +2199,7 @@
               <li>Large developers must publish their safety frameworks, so the public can see how risks are managed.<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a></sup></li>
               <li>The public can report critical AI safety incidents to the state's Office of Emergency Services.<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a></sup></li>
               <li>Employees who raise safety concerns are protected from retaliation.<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a></sup></li>
-              <li>Individuals cannot sue under the law. Enforcement is by the Attorney General.<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a></sup></li>
+              <li>Consumers cannot sue under the law. Enforcement is by the Attorney General. The exception is whistleblowers: employees who face retaliation for reporting safety risks can sue for damages, a court order and legal fees.<sup class="cites"><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a><a class="cite" href="https://www.gtlaw.com/en/insights/2025/10/california-expands-whistleblower-retaliation-protections-for-employees-in-the-ai-sector" target="_blank" rel="noopener" title="Greenberg Traurig: California expands whistleblower retaliation protections for employees in the AI sector (Oct 2025)">77</a></sup></li>
             </ul>
           </div>
           <div class="aud" data-aud="company">
@@ -2247,7 +2252,7 @@
             <ul>
               <li>Major AI developers must publish how they assess and reduce serious risks.<sup class="cites"><a class="cite" href="https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely" target="_blank" rel="noopener" title="Morrison Foerster: New York amends the RAISE Act to align more closely with California law (Apr 2026)">2</a></sup></li>
               <li>Developers must report serious safety incidents to the state, which gives regulators early warning.<sup class="cites"><a class="cite" href="https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely" target="_blank" rel="noopener" title="Morrison Foerster: New York amends the RAISE Act to align more closely with California law (Apr 2026)">2</a></sup></li>
-              <li>Individuals cannot sue under the law. Enforcement is by the state.<sup class="cites"><a class="cite" href="https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely" target="_blank" rel="noopener" title="Morrison Foerster: New York amends the RAISE Act to align more closely with California law (Apr 2026)">2</a></sup></li>
+              <li>Individuals cannot sue under the law. Enforcement is by the state. Unlike California&#39;s law, the final version has no dedicated whistleblower protections.<sup class="cites"><a class="cite" href="https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely" target="_blank" rel="noopener" title="Morrison Foerster: New York amends the RAISE Act to align more closely with California law (Apr 2026)">2</a><a class="cite" href="https://www.cooley.com/news/insight/2026/2026-03-31-new-yorks-frontier-ai-law-gets-a-california-makeover-with-some-key-differences" target="_blank" rel="noopener" title="Cooley: New York&#39;s frontier AI law gets a California makeover, with some key differences (Mar 2026)">81</a></sup></li>
               <li>It does not directly regulate everyday AI uses such as hiring or credit decisions.<sup class="cites"><a class="cite" href="https://fpf.org/blog/the-raise-act-vs-sb-53-a-tale-of-two-frontier-ai-laws/" target="_blank" rel="noopener" title="Future of Privacy Forum: The RAISE Act vs. SB 53, a tale of two frontier AI laws">15</a></sup></li>
             </ul>
           </div>
@@ -2471,7 +2476,7 @@
           <div>
             <h4 class="down">▼ Potential limits and risks</h4>
             <ul>
-              <li>No personal right to sue under the US state laws; you must rely on state enforcement.<span class="badge ca">CA</span><span class="badge ny">NY</span></li>
+              <li>Consumers have no right to sue under the US state laws; you must rely on state enforcement.<span class="badge ca">CA</span><span class="badge ny">NY</span></li>
               <li>The US laws do not cover everyday AI decisions about jobs, loans or housing.<span class="badge ca">CA</span><span class="badge ny">NY</span></li>
               <li>Protections against high-risk AI arrive later than first planned, after the 2026 delay.<span class="badge eu">EU</span></li>
               <li>Some AI products may launch later, or with fewer features, in the EU.<span class="badge eu">EU</span></li>
@@ -2581,7 +2586,7 @@
       <details class="cav" data-for="policy company business" data-pos="1,355" data-icon="🔄">
         <summary>The rules are still changing</summary>
         <div class="body">
-          <p>The EU changed its own deadlines in 2026 (the Digital Omnibus), and technical standards and guidance are still being written. California's Department of Technology must review the key definitions every year, so a company outside the law's scope today may be covered tomorrow.<sup class="cites"><a class="cite" href="https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai" target="_blank" rel="noopener" title="European Parliament, Legislative Train: Digital Omnibus on AI">18</a><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a></sup></p>
+          <p>The EU changed its own deadlines in 2026 (the Digital Omnibus), and technical standards and guidance are still being written. California's Department of Technology must recommend updates to the key definitions every year, starting 1 January 2027. If the Legislature adopts them, a company outside the law's scope today may be covered tomorrow.<sup class="cites"><a class="cite" href="https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai" target="_blank" rel="noopener" title="European Parliament, Legislative Train: Digital Omnibus on AI">18</a><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a><a class="cite" href="https://www.cdt.ca.gov/technology-innovation/transparency-in-frontier-ai-act/" target="_blank" rel="noopener" title="California Department of Technology: Transparency in Frontier AI Act">78</a></sup></p>
           <p><strong>What to do:</strong> treat compliance as an ongoing process, and check official sources regularly.</p>
           <div class="for"><span>Policymakers</span><span>AI companies</span><span>Businesses using AI</span></div>
         </div>
@@ -2648,7 +2653,7 @@
       <details class="cav" data-for="consumer" data-pos="3,225" data-icon="📍">
         <summary>Your protections depend on where you live and use the service</summary>
         <div class="body">
-          <p>The EU rights (to be told you are talking to AI, to an explanation of high-risk decisions, and to complain) apply in the EU. The US state laws give no individual right to sue: enforcement is up to the state attorney general. And the US laws cover only the largest frontier developers, not everyday decisions about jobs, loans or housing.</p>
+          <p>The EU rights (to be told you are talking to AI, to an explanation of high-risk decisions, and to complain) apply in the EU. The US state laws give consumers no right to sue: enforcement is up to the state attorney general. California&#39;s only exception is for employees who face retaliation for reporting safety risks. And the US laws cover only the largest frontier developers, not everyday decisions about jobs, loans or housing.</p>
           <p><strong>What to do:</strong> if you have a concern, contact your national market surveillance authority (in the EU) or your state attorney general (in the US).<sup class="cites"><a class="cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_85" target="_blank" rel="noopener" title="EU AI Act, Article 85: Right to lodge a complaint (EUR-Lex)">22</a><a class="cite" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener" title="California Legislature: SB 53, Transparency in Frontier Artificial Intelligence Act (2025), bill text and history">3</a><a class="cite" href="https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely" target="_blank" rel="noopener" title="Morrison Foerster: New York amends the RAISE Act to align more closely with California law (Apr 2026)">2</a></sup></p>
           <div class="for"><span>Consumers</span></div>
         </div>
@@ -2695,7 +2700,7 @@
         </div></button>
         <button class="flip"><div class="flip-inner">
           <div class="face front"><span class="kind">Myth?</span><span class="txt">"Consumers can sue AI companies under SB 53 or the RAISE Act."</span><span class="hint">Click to flip ↻</span></div>
-          <div class="face back"><span class="kind">What the law says</span><span class="txt">False. Neither law gives individuals a right to sue. Enforcement is by the state attorney general.</span><span class="hint">Click to flip back</span></div>
+          <div class="face back"><span class="kind">What the law says</span><span class="txt">False. Neither law lets consumers sue. Enforcement is by the state attorney general. The one exception is in California: employees who face retaliation for reporting safety risks can sue.</span><span class="hint">Click to flip back</span></div>
         </div></button>
         <button class="flip"><div class="flip-inner">
           <div class="face front"><span class="kind">Myth?</span><span class="txt">"The federal executive order canceled state AI laws."</span><span class="hint">Click to flip ↻</span></div>
@@ -3131,6 +3136,11 @@
       <li id="src-74" value="74"><a href="https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/" target="_blank" rel="noopener">Fortune: Google will pay $1 billion in a record FTC settlement and let schools turn off AI in Search (Dec 2026)</a> <span class="dom">(fortune.com)</span></li>
       <li id="src-75" value="75"><a href="https://www.yahoo.com/news/politics/articles/trump-says-amazon-microsoft-sign-162725279.html" target="_blank" rel="noopener">The Hill: Trump says Amazon, Microsoft will sign AI accord (Dec 2026)</a> <span class="dom">(yahoo.com)</span></li>
       <li id="src-76" value="76"><a href="https://www.nextgov.com/artificial-intelligence/2026/12/house-democrats-release-ai-bill-rights-ahead-next-congress/417841/" target="_blank" rel="noopener">Nextgov/FCW: House Democrats release AI Bill of Rights ahead of next Congress (Dec 2026)</a> <span class="dom">(nextgov.com)</span></li>
+      <li id="src-77" value="77"><a href="https://www.gtlaw.com/en/insights/2025/10/california-expands-whistleblower-retaliation-protections-for-employees-in-the-ai-sector" target="_blank" rel="noopener">Greenberg Traurig: California expands whistleblower retaliation protections for employees in the AI sector (Oct 2025)</a> <span class="dom">(gtlaw.com)</span></li>
+      <li id="src-78" value="78"><a href="https://www.cdt.ca.gov/technology-innovation/transparency-in-frontier-ai-act/" target="_blank" rel="noopener">California Department of Technology: Transparency in Frontier AI Act</a> <span class="dom">(cdt.ca.gov)</span></li>
+      <li id="src-79" value="79"><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener">EUR-Lex: Regulation (EU) 2026/1744 (Digital Omnibus on AI)</a> <span class="dom">(eur-lex.europa.eu)</span></li>
+      <li id="src-80" value="80"><a href="https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes" target="_blank" rel="noopener">Orrick: EU AI Act update: Digital Omnibus finalizes 8 compliance changes (Jul 2026)</a> <span class="dom">(orrick.com)</span></li>
+      <li id="src-81" value="81"><a href="https://www.cooley.com/news/insight/2026/2026-03-31-new-yorks-frontier-ai-law-gets-a-california-makeover-with-some-key-differences" target="_blank" rel="noopener">Cooley: New York&#39;s frontier AI law gets a California makeover, with some key differences (Mar 2026)</a> <span class="dom">(cooley.com)</span></li>
       </ol>
     </div>
   </footer>
@@ -3481,7 +3491,7 @@
 
     // 11. FINE CALCULATOR
     var slider = document.getElementById('turnover');
-    var smeBox = document.getElementById('sme');
+    var sizeBox = document.getElementById('size');
     var MIN_LOG = 6, MAX_LOG = Math.log10(5e11);   // €1 million to €500 billion
     function toTurnover(s) { return Number(Math.pow(10, MIN_LOG + s / 100 * (MAX_LOG - MIN_LOG)).toPrecision(2)); }
     function toSlider(t) { return (Math.log10(t) - MIN_LOG) / (MAX_LOG - MIN_LOG) * 100; }
@@ -3492,13 +3502,15 @@
     }
     function updateFines() {
       var t = toTurnover(Number(slider.value));
-      var sme = smeBox.checked;
-      // Large companies: whichever is HIGHER. SMEs and start-ups: whichever is LOWER.
-      var pick = sme ? Math.min : Math.max;
+      var size = sizeBox.value;
+      // Large companies: whichever is HIGHER. SMEs and start-ups: whichever is LOWER (Art. 99(6)).
+      // Small mid-caps: LOWER for Art. 99(4) and (5) only; banned practices stay HIGHER (Art. 99(6a), Reg. 2026/1744).
+      var lowAll = size === 'sme' ? Math.min : Math.max;
+      var lowMost = size === 'large' ? Math.max : Math.min;
       var vals = {
-        'f-eu1': pick(35e6, 0.07 * t),
-        'f-eu2': pick(15e6, 0.03 * t),
-        'f-eu3': pick(7.5e6, 0.01 * t),
+        'f-eu1': lowAll(35e6, 0.07 * t),
+        'f-eu2': lowMost(15e6, 0.03 * t),
+        'f-eu3': lowMost(7.5e6, 0.01 * t),
         'f-ny': 3e6,
         'f-ca': 1e6
       };
@@ -3510,17 +3522,19 @@
         amt.parentElement.querySelector('.fill').style.width = Math.max(vals[id] / biggest * 100, 0.8) + '%';
       });
       var note;
-      if (sme) note = 'For SMEs and start-ups, the EU applies whichever of the two amounts is lower.';
+      if (size === 'sme') note = 'For SMEs and start-ups, the EU applies whichever of the two amounts is lower.';
+      else if (size === 'smc') note = 'For small mid-caps, the EU applies the lower amount to most breaches and to misleading information, but the higher amount still applies to banned AI practices.';
       else if (0.07 * t > 35e6) note = 'At this size, the percentage of turnover is higher than the fixed amount, so the percentage sets the EU maximum. The EU maximum is ' + Math.round(vals['f-eu1'] / 3e6).toLocaleString() + ' times New York\'s.';
       else note = 'At this size, the fixed euro amount is higher than the percentage, so the fixed amount sets the EU maximum.';
       document.getElementById('fine-note').textContent = note;
     }
     slider.addEventListener('input', updateFines);
-    smeBox.addEventListener('change', updateFines);
+    sizeBox.addEventListener('change', updateFines);
     document.querySelectorAll('.presets .chip').forEach(function (b) {
       b.addEventListener('click', function () {
         slider.value = toSlider(Number(b.dataset.t));
-        smeBox.checked = Number(b.dataset.t) <= 5e7;
+        var tt = Number(b.dataset.t);
+        sizeBox.value = tt <= 5e7 ? 'sme' : (tt <= 1.5e8 ? 'smc' : 'large');
         updateFines();
       });
     });
