@@ -4133,5 +4133,135 @@
     })();
   </script>
 
+<!-- ===== VISUAL REFRESH (22 Dec 2026): looks only. No wording, figures or sources are changed here. Delete this block to go back. ===== -->
+<style id="visual-refresh">
+  :root { color-scheme: dark; --card: #131c31; --vr-ca: #ff6b81; --vr-ny: #ffd27a; --vr-eu: #7fa8ff; }
+  /* Background: the moving network belongs to the opening. Further down it steps back so it never crosses the text. */
+  .sky { background: radial-gradient(1200px 620px at 88% -12%, rgba(0,51,153,0.50), transparent 62%), radial-gradient(900px 520px at -12% 112%, rgba(200,16,46,0.30), transparent 60%), linear-gradient(160deg, #0d1424 0%, #141d33 55%, #0f1729 100%); background-size: auto; animation: none; }
+  #net { opacity: var(--net, 0.5); transition: opacity 0.4s ease; }
+  /* Sections arrive quickly and are never blank */
+  .reveal { opacity: 0.35; transform: translateY(12px); transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.2s ease !important; transition-delay: 0s !important; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Opening: three law cards in a staircase, every label readable */
+  @media (min-width: 861px) {
+    .hero-art { height: 640px; align-self: start; margin-top: 34px; }
+    .float-card { width: 58%; max-width: 270px; padding: 12px 12px 14px; border-radius: 16px; background: linear-gradient(180deg, #fff, #eef1f7); box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 24px 60px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3); }
+    .float-card b { text-decoration: none; font-size: 1.02rem; } .float-card, .float-card small { text-decoration: none; }
+    .fc1 { top: 0; left: 0; transform: rotate(-3deg); } .fc2 { top: 206px; right: 0; transform: rotate(2.5deg); } .fc3 { top: 398px; left: 0; transform: rotate(-1.5deg); }
+  }
+
+  /* At a glance: five numbers, five dates, in two even rows */
+  @media (min-width: 1000px) { .stats, .countdowns { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .stat { background-image: linear-gradient(180deg, rgba(255,255,255,0.05), transparent 60%); padding-left: 22px; }
+  .stat::before { width: 4px; background: linear-gradient(180deg, var(--sc, #aab3c5), transparent); }
+  .stat.ca { --sc: var(--vr-ca); } .stat.ny { --sc: var(--vr-ny); } .stat.eu { --sc: var(--vr-eu); }
+  .stat .num { font-size: 2.5rem; font-variant-numeric: lining-nums; }
+  .cd { padding: 18px; display: flex; flex-direction: column; background: linear-gradient(165deg, color-mix(in srgb, var(--cc) 34%, #131c31), #131c31 75%) !important; border: 1px solid color-mix(in srgb, var(--cc) 40%, transparent); border-top: 3px solid var(--cc); }
+  .cd.ca { --cc: var(--vr-ca); } .cd.ny { --cc: var(--vr-ny); } .cd.eu { --cc: var(--vr-eu); }
+  .cd .what { opacity: 1; padding-right: 18px; min-height: 3.2em; line-height: 1.4; } .cd .days { font-size: 2.4rem; font-variant-numeric: lining-nums; } .cd .days small { display: block; opacity: 0.9; } .cd .when { opacity: 0.9; margin-top: auto; padding-top: 8px; }
+
+  /* Side-by-side: each law keeps its colour down the column */
+  #compare th.ca { box-shadow: inset 0 3px 0 var(--vr-ca); } #compare th.ny { box-shadow: inset 0 3px 0 var(--vr-ny); } #compare th.eu { box-shadow: inset 0 3px 0 var(--vr-eu); }
+  #compare th { font-size: 1rem; }
+
+  /* Thermometers: bigger glass, level with each other, on one shared scale */
+  .t-name { height: 3em; min-height: 0; }
+  .thermo { overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); padding-bottom: 20px; }
+  .t-body { width: 58px; height: 256px; }
+  .t-body::before { content: ""; position: absolute; left: -140px; right: -140px; top: 2px; height: 199px; border-top: 1px dashed rgba(255,255,255,0.2); border-bottom: 1px dashed rgba(255,255,255,0.2); background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)) 0 50% / 100% 1px no-repeat; -webkit-mask: linear-gradient(90deg, #000 0 1px, #000); }
+  .t-tube { left: 13px; width: 32px; border-radius: 16px 16px 0 0; background: linear-gradient(90deg, #1b2540, #2b3654 45%, #182139); border-color: rgba(255,255,255,0.38); box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+  .t-tube::before { content: ""; position: absolute; z-index: 2; left: 5px; top: 10px; bottom: 6px; width: 4px; border-radius: 4px; background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.08)); }
+  .t-fill::before { opacity: 0.18; }
+  .t-bulb { left: 0; width: 58px; height: 58px; border-color: rgba(255,255,255,0.38); background: radial-gradient(circle at 34% 30%, rgba(255,255,255,0.85), transparent 22%), radial-gradient(circle at 45% 40%, var(--t-col, #5b9bd5), color-mix(in srgb, var(--t-col, #5b9bd5) 62%, #000)); }
+  .t-deg { font-size: 2.5rem; font-variant-numeric: lining-nums; margin-top: 4px; }
+  .t-word { color: #dfe5f0; letter-spacing: 0.03em; line-height: 1.4; }
+  .t-scale { justify-content: space-between; box-sizing: border-box; padding: calc(16px + 2.85rem) 0 0; height: calc(16px + 2.85rem + 214px); }
+
+  /* Fines: every law's bar can be seen, and the amounts lead */
+  .fine .track { height: 20px; background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 3px rgba(0,0,0,0.4); }
+  .fine.eu .fill { background: linear-gradient(90deg, #2a54b8, var(--vr-eu)); } .fine.ny .fill { background: linear-gradient(90deg, #a87f1c, var(--vr-ny)); } .fine.ca .fill { background: linear-gradient(90deg, #a3142c, var(--vr-ca)); }
+  .fine .amt { font-family: Georgia, serif; font-weight: normal; font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; }
+  input[type="range"] { accent-color: var(--vr-eu); }
+
+  /* Sentiment scale: cards start level, and fill both rows */
+  .meter { height: 18px; box-shadow: inset 0 1px 4px rgba(0,0,0,0.45); }
+  .pin { width: 38px; height: 38px; box-shadow: 0 0 0 4px rgba(13,20,36,0.85), 0 6px 16px rgba(0,0,0,0.5); font-size: 1rem; }
+  .pin .drift { top: -30px; color: #ffd27a; font-size: 1.05rem; }
+  .actor { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; padding: 16px; line-height: 1.55; } .actor b { margin-bottom: 8px; font-size: 1rem; } .actor .dir { margin-top: auto; padding-top: 10px; color: #ffb37a; }
+  @media (min-width: 1000px) { .actors { grid-template-columns: repeat(6, minmax(0, 1fr)); } .actor { grid-column: span 2; } .actor:nth-child(n+4) { grid-column: span 3; } }
+
+  /* Surveys: a hundred dots, one for each person in a hundred */
+  .poll .pbar.vr-off { display: none; }
+  .poll .big { font-size: 3.2rem; font-variant-numeric: lining-nums; }
+  .poll.revealed .big { color: var(--pc, #ffd27a) !important; }
+  .waffle { display: grid; grid-template-columns: repeat(25, 1fr); gap: 5px 4px; margin: 14px 0 4px; }
+  .waffle i { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.13); transition: background 0.35s ease, transform 0.35s ease; transition-delay: calc(var(--i) * 9ms); }
+  .poll.revealed .waffle i.y { background: var(--pc, #ffd27a); transform: scale(1.08); }
+  .waffle-key { font-size: 0.78rem; color: var(--muted); margin: 6px 0 10px; }
+
+  /* Scenario bars */
+  .sbar .track { height: 16px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.4); } .sbar .fill { background-image: linear-gradient(90deg, rgba(0,0,0,0.35), transparent); }
+
+  @media (min-width: 861px) { .scen-bars { align-self: start; position: sticky; top: 84px; } }
+
+  /* Myth cards: two even rows */
+  @media (min-width: 900px) { .flips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* Key dates: the whole calendar on one line, then the list */
+  .cal { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 28px 14px; margin: 0 0 28px; }
+  .cal svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .cal text { font: 13px "Segoe UI", system-ui, sans-serif; fill: #aab3c5; } .cal .now { fill: #ffd27a; font-weight: 600; }
+  .cal a { cursor: pointer; } .cal a:hover circle, .cal a:focus-visible circle { stroke: #fff; stroke-width: 3; } .cal a:focus-visible { outline: none; }
+  .timeline::before { background: linear-gradient(180deg, #ffd27a 0, #ffd27a var(--done, 0%), rgba(255,255,255,0.18) var(--done, 0%)); width: 3px; }
+  .timeline li:target, .timeline li.vr-hit { background: rgba(255,210,122,0.10); border-radius: 8px; box-shadow: 0 0 0 8px rgba(255,210,122,0.10); }
+  @media (max-width: 640px) { .waffle { grid-template-columns: repeat(20, 1fr); } .cal { padding: 16px 12px 8px; } .cal text { font-size: 19px; }
+    .pin { width: 28px; height: 28px; font-size: 0.85rem; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .stat { padding: 14px 12px 14px 18px; } .stat .num { font-size: 2rem; } .stat:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (prefers-reduced-motion: reduce) { .waffle i { transition: none; } #net { transition: none; } }
+</style>
+<script>
+(function () {
+  // The network fades as you leave the opening
+  function net() { var h = document.querySelector('header.hero'), p = Math.min(1, window.scrollY / Math.max(1, h.offsetHeight * 0.7)); document.documentElement.style.setProperty('--net', (0.5 - 0.42 * p).toFixed(2)); }
+  window.addEventListener('scroll', net, { passive: true }); net();
+
+  // Surveys: the bar becomes 100 dots, filled to the same percentage the card already gives
+  // colour by place: teal for surveys of Americans, the EU's blue for Europeans
+  document.querySelectorAll('.poll.guess').forEach(function (card, k) {
+    var bar = card.querySelector('.pbar'), v = Number(card.dataset.val); if (!bar || !(v >= 0)) return;
+    var w = document.createElement('div'), h = ''; w.className = 'waffle'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', v + ' out of 100 dots filled');
+    for (var i = 0; i < 100; i++) h += '<i' + (i < v ? ' class="y"' : '') + ' style="--i:' + i + '"></i>';
+    w.innerHTML = h; card.style.setProperty('--pc', /Europeans/.test(card.querySelector('.pq').textContent) ? '#7fa8ff' : '#5fd0c0'); bar.classList.add('vr-off'); bar.after(w);
+    var key = document.createElement('p'); key.className = 'waffle-key'; key.textContent = 'Each dot is 1 person in 100.'; w.after(key);
+  });
+
+  // Key dates: one line for the whole calendar, drawn from the list itself
+  var ul = document.querySelector('ul.timeline'); if (!ul) return;
+  var li = [].slice.call(ul.querySelectorAll('li[data-date]')), T = function (s) { return new Date(s + 'T00:00:00').getTime(); };
+  var ds = li.map(function (l) { return T(l.dataset.date); }), y0 = new Date(Math.min.apply(null, ds)).getFullYear(), y1 = new Date(Math.max.apply(null, ds)).getFullYear() + 1;
+  var narrow = matchMedia('(max-width: 640px)').matches, W = narrow ? 560 : 1000, L = narrow ? 112 : 104, a = T(y0 + '-01-01'), b = T(y1 + '-01-01'), X = function (t) { return L + (t - a) / (b - a) * (W - L - 12); }, col = { ca: '#ff6b81', ny: '#ffd27a', eu: '#7fa8ff' }, row = { eu: 40, ca: 74, ny: 108 }, now = Date.now();
+  var box = document.createElement('div'); box.className = 'cal';
+  function draw() {
+    var s = '';
+    for (var y = y0; y <= y1; y++) { var x = X(T(y + '-01-01')); s += '<line x1="' + x + '" x2="' + x + '" y1="24" y2="124" stroke="rgba(255,255,255,.12)"/>' + (y < y1 && !(narrow && y % 2) ? '<text x="' + (x + 6) + '" y="' + (narrow ? 152 : 146) + '">' + y + '</text>' : ''); }
+    Object.keys(row).forEach(function (k) { s += '<text x="0" y="' + (row[k] + (narrow ? 8 : 5)) + '" style="fill:' + col[k] + ';font-weight:600">' + { eu: 'EU', ca: 'California', ny: 'New York' }[k] + '</text><line x1="' + L + '" x2="' + (W - 12) + '" y1="' + row[k] + '" y2="' + row[k] + '" stroke="' + col[k] + '" stroke-opacity=".28" stroke-width="2"/>'; });
+    var nx = X(Math.min(b, Math.max(a, now))); s += '<rect x="' + L + '" y="24" width="' + (nx - L) + '" height="100" fill="rgba(255,255,255,.035)"/><line x1="' + nx + '" x2="' + nx + '" y1="18" y2="124" stroke="#ffd27a" stroke-width="2"/><text class="now" x="' + nx + '" y="12" text-anchor="middle">Today</text>';
+    var last = {};
+    li.forEach(function (l, i) { var k = l.dataset.law; if (!row[k] || l.classList.contains('hidden')) return; var x = X(ds[i]), past = ds[i] <= now, d = l.querySelector('.date').textContent, p = l.querySelector('p').cloneNode(true); p.querySelectorAll('sup').forEach(function (z) { z.remove(); });
+      var t = (d + ': ' + p.textContent.trim().replace(/\s+/g, ' ')).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+      s += '<a data-k="' + i + '" tabindex="0" role="button" aria-label="' + t + '"><title>' + t + '</title><circle cx="' + x + '" cy="' + row[k] + '" r="16" fill="transparent" stroke="none"/><circle cx="' + x + '" cy="' + row[k] + '" r="8" fill="' + (past ? col[k] : '#131c31') + '" stroke="' + col[k] + '" stroke-width="2.5"/></a>'; });
+    box.innerHTML = '<svg viewBox="0 0 ' + W + ' 160" role="group" aria-label="All key dates on one line, by law. Select a date to go to it in the list.">' + s + '</svg>';
+  }
+  draw(); ul.before(box);
+  function goTo(e) { var g = e.target.closest && e.target.closest('a[data-k]'); if (!g) return; if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); var l = li[+g.dataset.k]; li.forEach(function (z) { z.classList.remove('vr-hit'); }); l.classList.add('vr-hit', 'in'); l.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  box.addEventListener('click', goTo); box.addEventListener('keydown', goTo);
+  var sig = function () { return li.map(function (l) { return l.classList.contains('hidden') ? 0 : 1; }).join(''); }, was = sig();
+  new MutationObserver(function () { var s = sig(); if (s !== was) { was = s; draw(); done(); } }).observe(ul, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  // the vertical line is gold up to today
+  function done() { var past = li.filter(function (l, i) { return ds[i] <= now && l.offsetParent; }).pop(); if (past) ul.style.setProperty('--done', ((past.offsetTop + 12) / ul.offsetHeight * 100).toFixed(1) + '%'); }
+  done(); window.addEventListener('resize', done); if ('ResizeObserver' in window) new ResizeObserver(done).observe(ul);
+})();
+</script>
+<!-- ===== END OF VISUAL REFRESH ===== -->
 </body>
 </html>
